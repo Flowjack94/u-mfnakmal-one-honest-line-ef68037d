@@ -18,6 +18,7 @@ def main():
     if any(unicodedata.category(ch) == "Cf" or ch == "\u00a0" for ch in text):
         raise ValueError("invisible formatting character in entry")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(text)
